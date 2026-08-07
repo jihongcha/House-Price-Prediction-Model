@@ -1,0 +1,33 @@
+2026-04-03 21:53:35 | Train: (1460, 81) | Test: (1459, 80)
+2026-04-03 21:53:35 | After outlier removal — Train: (1458, 81)
+2026-04-03 21:53:35 | Missing after imputation: 0
+2026-04-03 21:54:33 | Train: (1460, 81) | Test: (1459, 80)
+2026-04-03 21:54:33 | After outlier removal — Train: (1458, 81)
+2026-04-03 21:54:34 | Missing after imputation: 0
+2026-04-03 21:54:34 | Features after encoding: 191
+2026-04-03 21:54:34 | Features after selection: 191
+2026-04-03 21:54:34 | 
+\u2500\u2500 Cross-Validated RMSE (lower is better) \u2500\u2500
+2026-04-03 21:54:37 |   Ridge         RMSE = 0.12078  ±0.00952
+2026-04-03 21:54:39 |   Lasso         RMSE = 0.11711  ±0.00745
+2026-04-03 21:54:40 |   ElasticNet    RMSE = 0.11845  ±0.00833
+2026-04-03 21:54:43 |   XGBoost       RMSE = 0.11686  ±0.00550
+2026-04-03 21:55:24 |   LightGBM      RMSE = 0.12605  ±0.00639
+2026-04-03 21:55:29 |   CatBoost      RMSE = nan  ±nan
+2026-04-03 21:55:29 |   Ridge OOF RMSE: 0.12270
+2026-04-03 21:55:29 |   Lasso OOF RMSE: 0.11832
+2026-04-03 21:55:29 |   ElasticNet OOF RMSE: 0.12029
+2026-04-03 21:55:36 |   XGBoost OOF RMSE: 0.11708
+2026-04-03 21:55:49 |   LightGBM OOF RMSE: 0.12510
+2026-04-03 21:56:10 |   CatBoost OOF RMSE: 0.11393
+2026-04-03 21:56:11 | 
+\u2500\u2500 Optimised Blend Weights \u2500\u2500
+2026-04-03 21:56:11 |   Ridge       : 0.0300
+2026-04-03 21:56:11 |   Lasso       : 0.3214
+2026-04-03 21:56:11 |   ElasticNet  : 0.0202
+2026-04-03 21:56:11 |   XGBoost     : 0.2141
+2026-04-03 21:56:11 |   LightGBM    : 0.0007
+2026-04-03 21:56:11 |   CatBoost    : 0.4137
+2026-04-03 21:56:11 | Blended OOF RMSE: 0.11007
+2026-04-03 21:56:11 | 
+\u2705 submission.csv saved — 1459 rows
