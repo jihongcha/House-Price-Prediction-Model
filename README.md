@@ -53,7 +53,9 @@ The [GitHub Actions smoke run](https://github.com/nanibot1/House-Price-Predictio
 | lasso | 0.143051 |
 | mean log baseline | 0.399373 |
 
-See [recorded smoke metrics](reports/smoke_metrics.csv). ### Verified full six-model evaluation
+See [recorded smoke metrics](reports/smoke_metrics.csv).
+
+### Verified full six-model evaluation
 
 The [completed full GitHub Actions run](https://github.com/nanibot1/House-Price-Prediction-Model/actions/runs/51007786463) evaluated the six fixed model configurations and independently nested blend using **5 outer folds, 3 inner folds, seed 42**, all 1,460 training rows and the 1,459-row unlabeled test set for final inference.
 
