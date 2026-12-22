@@ -31,4 +31,4 @@ The default outer prediction matrix is not used to select and report an optimize
 - No hyperparameter selection is performed outside an outer training partition. If further experiments select models using these outer scores, report that selection and consider a new independent holdout or nested selection protocol.
 - Random CV assumes reasonably comparable rows. A chronological or geographic split may be more appropriate for a real deployment.
 - Package versions are pinned as a reproducibility target, not a security audit or full transitive lock.
-- New numeric model scores are not asserted until the maintained code is actually executed. The historical score in legacy/ is retained solely as provenance.
+- The maintained smoke and full workflows completed; their actual outer-fold results are recorded in [reports](../reports/README.md). LightGBM emitted feature-name warnings for dense arrays, not convergence errors. The historical score in legacy/ is retained solely as provenance.

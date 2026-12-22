@@ -1,0 +1,9 @@
+model,pooled_oof_log_rmse,mean_fold_log_rmse,std_fold_log_rmse
+catboost,0.125043,0.123651,0.018602
+xgboost,0.126977,0.125845,0.016918
+nested_blend,0.129484,0.126403,0.028077
+lightgbm,0.130696,0.129162,0.019966
+ridge,0.138426,0.134446,0.032955
+elasticnet,0.139231,0.134274,0.036820
+lasso,0.142031,0.136630,0.038797
+mean_log_baseline,0.399573,0.398782,0.025132

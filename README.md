@@ -53,7 +53,27 @@ The [GitHub Actions smoke run](https://github.com/nanibot1/House-Price-Predictio
 | lasso | 0.143051 |
 | mean log baseline | 0.399373 |
 
-See [recorded smoke metrics](reports/smoke_metrics.csv). Full six-model validation is separate and will be reported only after a successful run. The earlier experiment's validation estimates used leakage-prone preprocessing and blend selection, and are not claimed as independently validated scores. The original code, graphs, log, models and prediction file are retained in [legacy/](legacy/) for provenance. See the [validation audit](docs/validation-audit.md) for exact findings and limitations.
+See [recorded smoke metrics](reports/smoke_metrics.csv). ### Verified full six-model evaluation
+
+The [completed full GitHub Actions run](https://github.com/nanibot1/House-Price-Prediction-Model/actions/runs/51007786463) evaluated the six fixed model configurations and independently nested blend using **5 outer folds, 3 inner folds, seed 42**, all 1,460 training rows and the 1,459-row unlabeled test set for final inference.
+
+| Model | Pooled OOF log-RMSE | Mean fold log-RMSE |
+| --- | ---: | ---: |
+| catboost | 0.125043 | 0.123651 |
+| xgboost | 0.126977 | 0.125845 |
+| nested blend | 0.129484 | 0.126403 |
+| lightgbm | 0.130696 | 0.129162 |
+| ridge | 0.138426 | 0.134446 |
+| elasticnet | 0.139231 | 0.134274 |
+| lasso | 0.142031 | 0.136630 |
+| mean log baseline | 0.399573 | 0.398782 |
+
+CatBoost had the lowest observed outer OOF error in this comparison; the nested blend did not outperform it. The base-model ranking is descriptive, not a separately validated estimate for a model selected after reviewing these scores. The default inference configuration remains the predeclared nested blend, and no blend weights or model hyperparameters were changed after inspecting the outer results.
+
+[Full metrics CSV](reports/full_metrics.csv) · [Report provenance](reports/README.md) · [Actions run and downloadable artifacts](https://github.com/nanibot1/House-Price-Prediction-Model/actions/runs/51007786463)
+
+The full run completed successfully. LightGBM emitted scikit-learn feature-name warnings when its consistently ordered dense arrays were passed to prediction; the warnings were not suppressed. No convergence warnings or failed steps were reported.
+ The earlier experiment's validation estimates used leakage-prone preprocessing and blend selection, and are not claimed as independently validated scores. The original code, graphs, log, models and prediction file are retained in [legacy/](legacy/) for provenance. See the [validation audit](docs/validation-audit.md) for exact findings and limitations.
 
 ## Reproduce the experiment
 
