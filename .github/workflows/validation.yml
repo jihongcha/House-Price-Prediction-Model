@@ -55,7 +55,7 @@ jobs:
           retention-days: 14
 
   full:
-    if: github.event_name == 'workflow_dispatch' && inputs.full
+    if: (github.event_name == 'workflow_dispatch' && inputs.full) || (github.event_name == 'push' && contains(github.event.head_commit.message, '[full-run]'))
     runs-on: ubuntu-latest
     timeout-minutes: 60
     steps:
