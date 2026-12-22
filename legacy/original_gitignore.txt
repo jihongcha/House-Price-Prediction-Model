@@ -1,0 +1,11 @@
+# Local security exclusions
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+__pycache__/
+*.py[cod]
+.venv/
+venv/

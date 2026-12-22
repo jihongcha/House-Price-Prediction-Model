@@ -9,3 +9,16 @@ __pycache__/
 *.py[cod]
 .venv/
 venv/
+
+# Generated experiments and model files (legacy artifacts are already tracked).
+/outputs/
+/submission.csv
+/training.log
+catboost_info/
+*.pkl
+*.joblib
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.DS_Store

@@ -1,0 +1,87 @@
+name: Validate modeling pipeline
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/**"
+      - "tests/**"
+      - "predict.py"
+      - "requirements*.txt"
+      - "data/**"
+      - ".github/workflows/validation.yml"
+  workflow_dispatch:
+    inputs:
+      full:
+        description: "Also evaluate all six models with five outer folds"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.11"
+      - name: Install core dependencies
+        run: python -m pip install -r requirements-core.txt
+      - name: Test leakage safeguards
+        run: python -m unittest discover -s tests -v
+      - name: Validate three linear models on the original dataset
+        run: python predict.py --models ridge,lasso,elasticnet --outer-folds 3 --inner-folds 2 --output-dir outputs/ci
+      - name: Record smoke-run metrics
+        run: |
+          echo '### Smoke experiment — three linear models; three outer folds' >> "$GITHUB_STEP_SUMMARY"
+          echo 'Not directly comparable to the full six-model experiment.' >> "$GITHUB_STEP_SUMMARY"
+          echo '```csv' >> "$GITHUB_STEP_SUMMARY"
+          cat outputs/ci/metrics.csv >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: smoke-validation-report
+          path: |
+            outputs/ci/metrics.csv
+            outputs/ci/fold_metrics.csv
+            outputs/ci/run_report.json
+            outputs/ci/validation_diagnostics.png
+          retention-days: 14
+
+  full:
+    if: github.event_name == 'workflow_dispatch' && inputs.full
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
+        with:
+          python-version: "3.11"
+      - name: Install model dependencies
+        run: python -m pip install -r requirements.txt
+      - name: Run full nested evaluation and inference
+        run: python predict.py --output-dir outputs/full
+      - name: Record metrics
+        run: |
+          echo '### Full six-model experiment — five outer folds' >> "$GITHUB_STEP_SUMMARY"
+          echo '```csv' >> "$GITHUB_STEP_SUMMARY"
+          cat outputs/full/metrics.csv >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: full-validation-report
+          path: |
+            outputs/full/metrics.csv
+            outputs/full/fold_metrics.csv
+            outputs/full/run_report.json
+            outputs/full/validation_diagnostics.png
+            outputs/full/submission.csv
+          retention-days: 14
