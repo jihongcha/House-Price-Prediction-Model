@@ -43,7 +43,7 @@ All transformations that learn from data are fit inside their respective trainin
 
 ### Verified smoke evaluation
 
-The [GitHub Actions smoke run](https://github.com/nanibot1/House-Price-Prediction-Model/actions/runs/51007393415) passed five synthetic tests and completed end-to-end validation/inference on all 1,460 labeled rows and 1,459 unlabeled rows. This was the **three-model, three outer-fold, two inner-fold** configuration, not the full experiment.
+The [GitHub Actions smoke run](https://github.com/jihongcha/House-Price-Prediction-Model/actions/runs/51007393415) passed five synthetic tests and completed end-to-end validation/inference on all 1,460 labeled rows and 1,459 unlabeled rows. This was the **three-model, three outer-fold, two inner-fold** configuration, not the full experiment.
 
 | Model | Pooled OOF log-RMSE |
 | --- | ---: |
@@ -57,7 +57,7 @@ See [recorded smoke metrics](reports/smoke_metrics.csv).
 
 ### Verified full six-model evaluation
 
-The [completed full GitHub Actions run](https://github.com/nanibot1/House-Price-Prediction-Model/actions/runs/51007786463) evaluated the six fixed model configurations and independently nested blend using **5 outer folds, 3 inner folds, seed 42**, all 1,460 training rows and the 1,459-row unlabeled test set for final inference.
+The [completed full GitHub Actions run](https://github.com/jihongcha/House-Price-Prediction-Model/actions/runs/51007786463) evaluated the six fixed model configurations and independently nested blend using **5 outer folds, 3 inner folds, seed 42**, all 1,460 training rows and the 1,459-row unlabeled test set for final inference.
 
 | Model | Pooled OOF log-RMSE | Mean fold log-RMSE |
 | --- | ---: | ---: |
@@ -72,7 +72,7 @@ The [completed full GitHub Actions run](https://github.com/nanibot1/House-Price-
 
 CatBoost had the lowest observed outer OOF error in this comparison; the nested blend did not outperform it. The base-model ranking is descriptive, not a separately validated estimate for a model selected after reviewing these scores. The default inference configuration remains the predeclared nested blend, and no blend weights or model hyperparameters were changed after inspecting the outer results.
 
-[Full metrics CSV](reports/full_metrics.csv) · [Report provenance](reports/README.md) · [Actions run and downloadable artifacts](https://github.com/nanibot1/House-Price-Prediction-Model/actions/runs/51007786463)
+[Full metrics CSV](reports/full_metrics.csv) · [Report provenance](reports/README.md) · [Actions run and downloadable artifacts](https://github.com/jihongcha/House-Price-Prediction-Model/actions/runs/51007786463)
 
 The full run completed successfully. LightGBM emitted scikit-learn feature-name warnings when its consistently ordered dense arrays were passed to prediction; the warnings were not suppressed. No convergence warnings or failed steps were reported.
  The earlier experiment's validation estimates used leakage-prone preprocessing and blend selection, and are not claimed as independently validated scores. The original code, graphs, log, models and prediction file are retained in [legacy/](legacy/) for provenance. See the [validation audit](docs/validation-audit.md) for exact findings and limitations.
